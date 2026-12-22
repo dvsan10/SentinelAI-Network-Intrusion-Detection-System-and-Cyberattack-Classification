@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentinelAI | Network Security Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>SentinelAI</h2>
+                <span>NETWORK SECURITY</span>
+            </div>
+        </div>
+
+        <nav>
+            <a class="active" href="/">◈ &nbsp; Dashboard</a>
+            <a href="#analysis">◉ &nbsp; Traffic Analysis</a>
+            <a href="#results">▤ &nbsp; Prediction Results</a>
+        </nav>
+
+        <div class="sidebar-status">
+            <span class="status-dot"></span>
+            API Dashboard
+            <small>Connected when server is running</small>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">NETWORK MONITORING / OVERVIEW</p>
+                <h1>Security Dashboard</h1>
+                <p class="subtitle">AI-powered network intrusion detection</p>
+            </div>
+            <div class="system-status">
+                <span class="status-dot"></span> SentinelAI
+            </div>
+        </header>
+
+        <section class="upload-panel">
+            <div>
+                <p class="eyebrow">TRAFFIC ANALYSIS</p>
+                <h2>Analyze Network Traffic</h2>
+                <p>Upload a CSV file containing network traffic features.</p>
+            </div>
+
+            <div class="upload-controls">
+                <input type="file" id="csvFile" accept=".csv">
+                <button id="analyzeBtn" onclick="analyzeFile()">Analyze Traffic</button>
+            </div>
+            <p id="message" class="message">Select a CSV file to begin analysis.</p>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">TOTAL RECORDS</span>
+                <h2 id="totalRecords">—</h2>
+                <span class="stat-description">Analyzed network records</span>
+            </div>
+
+            <div class="stat-card normal">
+                <span class="stat-label">NORMAL TRAFFIC</span>
+                <h2 id="normalTraffic">—</h2>
+                <span class="stat-description">Classified as normal</span>
+            </div>
+
+            <div class="stat-card danger">
+                <span class="stat-label">MALICIOUS TRAFFIC</span>
+                <h2 id="maliciousTraffic">—</h2>
+                <span class="stat-description">Potential threats detected</span>
+            </div>
+        </section>
+
+        <section class="analysis-grid" id="analysis">
+            <div class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">TRAFFIC DISTRIBUTION</p>
+                        <h2>Network Classification</h2>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trafficChart"></canvas>
+                </div>
+                <p id="chartMessage" class="empty-message">
+                    Upload a CSV file to view traffic distribution.
+                </p>
+            </div>
+
+            <div class="panel summary-panel">
+                <p class="eyebrow">ANALYSIS SUMMARY</p>
+                <h2>Detection Overview</h2>
+                <div class="summary-item">
+                    <span>Normal traffic</span>
+                    <strong id="normalPercent">—</strong>
+                </div>
+                <div class="summary-item">
+                    <span>Malicious traffic</span>
+                    <strong id="maliciousPercent">—</strong>
+                </div>
+                <div class="summary-item">
+                    <span>Unique classes detected</span>
+                    <strong id="uniqueClasses">—</strong>
+                </div>
+                <div class="summary-note">
+                    Predictions are generated using the trained SentinelAI ANN model.
+                </div>
+            </div>
+        </section>
+
+        <section class="panel results-panel" id="results">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">MODEL OUTPUT</p>
+                    <h2>Prediction Results</h2>
+                </div>
+                <span id="resultCount" class="result-count">0 records</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>RECORD</th>
+                            <th>PREDICTED CLASS</th>
+                            <th>CONFIDENCE</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody">
+                        <tr>
+                            <td colspan="4" class="empty-table">
+                                No predictions available. Upload a CSV file to start.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            <span>SentinelAI — Network Intrusion Detection System</span>
+            <span>Powered by Deep Learning & FastAPI</span>
+        </footer>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
